@@ -7,6 +7,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test",
-    "world": "node src/cli.js world"
+    "world": "node src/cli.js world",
+    "replay": "python stress/replay_check.py"
   }
 }

@@ -2,3 +2,4 @@ node_modules/
 *.log
 world.json
 runs/
+__pycache__/

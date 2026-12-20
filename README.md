@@ -29,6 +29,7 @@ different route, but only if it can be tested. This project makes it testable:
 | `src/generate.js` | Builds a world from a seed: a venue graph with walking times and room sizes, 300 sessions, and 20,000 attendees with interests and a planned agenda. |
 | `src/cli.js` | `npm run world -- --seed 42` prints a summary of the world and of the crowding its plans would cause. |
 | `test/` | Checks that the same seed gives the same world and that every world is well formed. |
+| `stress/replay_check.py` | Runs the generator as a separate process twice with the same seed and compares the output byte for byte. |
 
 ```
 $ npm run world -- --seed 42
@@ -40,6 +41,17 @@ worst: s296 in room-0-1, 9.5x capacity
 Each slot has about 10% more seats overall than the people attending it, so the
 crowding comes from popularity, not from a venue that is too small. That is the
 gap steering has to close.
+
+## Stack
+
+- **JavaScript (Node 20+)** for the simulator, the steering engine, the hunt
+  planner and the claim ledger. No dependencies.
+- **The claim ledger is our own append-only log**, with `fsync` and crash
+  recovery. No database does that work for us.
+- **Python 3 (standard library only)** for the kill and stress tests in
+  `stress/`. They drive the engine as a separate process, so a killed process
+  cannot report its own result.
+- **Everything runs locally on made-up data**, with no internet and no GPU.
 
 ## What success looks like
 
@@ -73,10 +85,11 @@ Each milestone is several sessions of work, and each ends with tests.
 
 ## Run it
 
-Needs Node 20 or newer. There are no dependencies.
+Needs Node 20 or newer and Python 3. There are no dependencies.
 
 ```
 npm test
 npm run world -- --seed 7 --attendees 5000
 npm run world -- --seed 7 --json world.json   # writes the full world as JSON
+python stress/replay_check.py --seed 7        # two separate runs, byte for byte
 ```
