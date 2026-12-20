@@ -1,0 +1,12 @@
+{
+  "name": "venue-flow",
+  "version": "0.1.0",
+  "description": "A seeded crowd simulator for a made-up conference, and a rule-based engine that steers attendees away from full rooms.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "world": "node src/cli.js world"
+  }
+}
